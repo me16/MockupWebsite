@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duval Vents LLC — Air Duct & Dryer Vent Cleaning | Jacksonville, FL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #c9a227;
+  --gold-light: #e8bf4a;
+  --gold-dim: #8a6e18;
+  --black: #0a0a0a;
+  --charcoal: #141414;
+  --smoke: #1e1e1e;
+  --ash: #2a2a2a;
+  --fog: #3a3a3a;
+  --white: #f5f0e8;
+  --white-dim: rgba(245,240,232,0.6);
+  --white-ghost: rgba(245,240,232,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: normal;
+}
+.cursor-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.18s ease, width 0.2s, height 0.2s, opacity 0.2s;
+  opacity: 0.6;
+}
+body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; background: var(--gold-light); }
+body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 52px; height: 52px; opacity: 0.3; }
+
+/* CANVAS PARTICLES */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 3rem;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  backdrop-filter: blur(2px);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  text-decoration: none;
+  line-height: 1;
+}
+.nav-logo span { color: var(--white); }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  border: none;
+  padding: 0.6rem 1.4rem;
+  cursor: none;
+  text-decoration: none;
+  transition: background 0.2s, letter-spacing 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); letter-spacing: 0.22em; }
+
+/* HERO */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 3rem 6rem;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.hero-bg-text {
+  position: absolute;
+  top: 50%;
+  left: -0.05em;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(10rem, 22vw, 22rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,162,39,0.08);
+  line-height: 0.85;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 0;
+  animation: bgTextDrift 20s ease-in-out infinite;
+}
+@keyframes bgTextDrift {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-52%) translateX(-1%); }
+}
+
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(201,162,39,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,162,39,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+}
+
+.hero-diagonal {
+  position: absolute;
+  bottom: -2px;
+  left: -5%;
+  width: 110%;
+  height: 180px;
+  background: var(--charcoal);
+  transform: skewY(-4deg);
+  transform-origin: bottom left;
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 900px;
+}
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 12vw, 11rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-title .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--white);
+}
+.hero-sub {
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--white-dim);
+  max-width: 480px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-actions {
+  margin-top: 2.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+.btn-primary {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 1rem 2.2rem;
+  text-decoration: none;
+  border: none;
+  cursor: none;
+  transition: background 0.2s, transform 0.15s;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--white);
+  border: 1px solid rgba(245,240,232,0.25);
+  padding: 1rem 2.2rem;
+  text-decoration: none;
+  cursor: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.hero-stats {
+  position: absolute;
+  right: 3rem;
+  bottom: 10rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  opacity: 0;
+  animation: fadeLeft 0.8s 1s forwards;
+}
+.stat-item { text-align: right; }
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.8rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 2px;
+}
+
+/* SECTIONS */
+section { position: relative; z-index: 1; }
+
+/* SERVICES */
+.services {
+  background: var(--charcoal);
+  padding: 7rem 3rem 8rem;
+  position: relative;
+  overflow: hidden;
+}
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 30px,
+      rgba(201,162,39,0.015) 30px,
+      rgba(201,162,39,0.015) 31px
+    );
+  pointer-events: none;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+.section-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  color: var(--white);
+}
+.section-title .dim { color: rgba(245,240,232,0.25); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: rgba(201,162,39,0.12);
+  border: 1px solid rgba(201,162,39,0.12);
+}
+.service-card {
+  background: var(--charcoal);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 0;
+  background: var(--gold);
+  transition: height 0.3s;
+}
+.service-card:hover { background: var(--smoke); }
+.service-card:hover::before { height: 100%; }
+
+.service-icon {
+  width: 48px; height: 48px;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+.service-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.service-desc {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--white-dim);
+  margin-bottom: 1.5rem;
+}
+.service-price {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+/* WHY SECTION */
+.why {
+  background: var(--black);
+  padding: 8rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.why-visual {
+  position: relative;
+}
+.why-big-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(8rem, 18vw, 16rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,162,39,0.15);
+  line-height: 0.8;
+  position: absolute;
+  top: -3rem;
+  left: -1rem;
+  pointer-events: none;
+}
+.why-badge {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(201,162,39,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 4rem auto 0;
+}
+.why-badge::before, .why-badge::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(201,162,39,0.12);
+}
+.why-badge::before { inset: -12px; }
+.why-badge::after { inset: -24px; }
+.why-badge-inner {
+  text-align: center;
+  padding: 2rem;
+}
+.why-badge-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.why-badge-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-top: 0.4rem;
+}
+
+.why-content .section-title { margin-bottom: 2rem; }
+.why-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+.why-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(245,240,232,0.06);
+}
+.why-item:last-child { border-bottom: none; }
+.why-check {
+  width: 20px; height: 20px;
+  border: 1px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.why-check svg { width: 10px; height: 10px; fill: var(--gold); }
+.why-item-text strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+.why-item-text span {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  line-height: 1.6;
+}
+
+/* PROCESS */
+.process {
+  background: var(--charcoal);
+  padding: 8rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 4rem;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 2.5rem;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold-dim), transparent);
+}
+.step {
+  padding: 0 2rem;
+  position: relative;
+  text-align: center;
+}
+.step-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  color: var(--gold);
+  line-height: 1;
+  display: block;
+  opacity: 0.9;
+}
+.step-dot {
+  width: 12px; height: 12px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  margin: 0.5rem auto 1.5rem;
+  background: var(--charcoal);
+  position: relative;
+  z-index: 1;
+}
+.step-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+.step-desc {
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  line-height: 1.65;
+}
+
+/* COVERAGE */
+.coverage {
+  background: var(--black);
+  padding: 8rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.coverage-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.coverage-map {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--smoke);
+  border: 1px solid rgba(201,162,39,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.coverage-map svg { width: 85%; height: 85%; opacity: 0.6; }
+.map-pulse {
+  position: absolute;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0 rgba(201,162,39,0.6);
+  animation: mapPulse 2s infinite;
+}
+@keyframes mapPulse {
+  0% { box-shadow: 0 0 0 0 rgba(201,162,39,0.5); }
+  70% { box-shadow: 0 0 0 20px rgba(201,162,39,0); }
+  100% { box-shadow: 0 0 0 0 rgba(201,162,39,0); }
+}
+.coverage-text .section-title { margin-bottom: 1.5rem; }
+.coverage-desc { font-size: 0.92rem; color: var(--white-dim); line-height: 1.8; margin-bottom: 2rem; }
+.coverage-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.area-tag {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,162,39,0.3);
+  padding: 0.35rem 0.75rem;
+  background: rgba(201,162,39,0.04);
+}
+
+/* PRICING */
+.pricing {
+  background: var(--charcoal);
+  padding: 8rem 3rem;
+}
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.pricing-card {
+  border: 1px solid rgba(201,162,39,0.15);
+  padding: 2.5rem;
+  position: relative;
+  background: var(--black);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.pricing-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.pricing-card.featured {
+  border-color: var(--gold);
+  background: var(--smoke);
+}
+.pricing-card.featured::before {
+  content: 'MOST POPULAR';
+  position: absolute;
+  top: -1px; right: 2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--black);
+  background: var(--gold);
+  padding: 0.25rem 0.6rem;
+}
+.pricing-type {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  margin-bottom: 1rem;
+}
+.pricing-service {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(245,240,232,0.08);
+}
+.pricing-dollar { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; color: var(--gold); align-self: flex-start; margin-top: 0.4rem; }
+.pricing-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.pricing-note { font-size: 0.8rem; color: var(--white-dim); align-self: flex-end; margin-bottom: 0.3rem; }
+.pricing-includes { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+.pricing-includes li {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  display: flex; gap: 0.6rem; align-items: center;
+}
+.pricing-includes li::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+.pricing-book {
+  display: block;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--gold);
+  padding: 0.85rem;
+  text-decoration: none;
+  cursor: none;
+  transition: background 0.2s;
+}
+.pricing-book:hover { background: var(--gold-light); }
+
+/* FACEBOOK FEED */
+.social {
+  background: var(--black);
+  padding: 8rem 3rem;
+  position: relative;
+}
+.social-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4rem;
+  align-items: start;
+}
+.social-intro { position: sticky; top: 7rem; }
+.social-fb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(201,162,39,0.25);
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #1877f2; flex-shrink: 0; }
+.social-desc { font-size: 0.9rem; color: var(--white-dim); line-height: 1.75; margin-top: 1.5rem; margin-bottom: 2rem; }
+.social-follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold-dim);
+  padding-bottom: 0.2rem;
+  transition: color 0.2s, border-color 0.2s;
+}
+.social-follow:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.social-follow svg { width: 14px; height: 14px; fill: currentColor; }
+
+.fb-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(201,162,39,0.1);
+}
+.fb-post {
+  background: var(--charcoal);
+  padding: 1.8rem;
+  transition: background 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.fb-post::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+.fb-post:hover { background: var(--smoke); }
+.fb-post:hover::after { width: 100%; }
+.fb-post-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.fb-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--black);
+  flex-shrink: 0;
+}
+.fb-post-meta strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.fb-post-meta time {
+  font-size: 0.72rem;
+  color: var(--white-dim);
+}
+.fb-post-text {
+  font-size: 0.88rem;
+  color: var(--white-dim);
+  line-height: 1.7;
+}
+.fb-tag { color: var(--gold); }
+.fb-post-image {
+  margin-top: 1rem;
+  background: var(--ash);
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(245,240,232,0.2);
+  text-transform: uppercase;
+  border: 1px solid rgba(201,162,39,0.08);
+}
+.fb-post-image.has-img {
+  background: linear-gradient(135deg, var(--ash), var(--fog));
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.fb-post-image.has-img .img-icon { font-size: 1.5rem; opacity: 0.4; }
+.fb-load-state {
+  padding: 2rem;
+  text-align: center;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--white-dim);
+  text-transform: uppercase;
+}
+
+/* CONTACT / CTA */
+.contact {
+  background: var(--gold);
+  padding: 7rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.contact::before {
+  content: 'CALL';
+  position: absolute;
+  right: -0.05em;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(10rem, 22vw, 20rem);
+  color: rgba(0,0,0,0.06);
+  line-height: 0.8;
+  pointer-events: none;
+}
+.contact-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.contact-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  color: var(--black);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+}
+.contact-sub {
+  font-size: 0.95rem;
+  color: rgba(10,10,10,0.65);
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.contact-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+.contact-item-icon {
+  width: 40px; height: 40px;
+  border: 1.5px solid rgba(10,10,10,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.contact-item-icon svg { width: 16px; height: 16px; }
+.contact-item-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(10,10,10,0.5);
+  margin-bottom: 0.2rem;
+}
+.contact-item-value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--black);
+  text-decoration: none;
+}
+.contact-item-value:hover { text-decoration: underline; }
+.contact-actions { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-dark {
+  display: inline-block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: var(--black);
+  padding: 1rem 2.2rem;
+  text-decoration: none;
+  cursor: none;
+  transition: background 0.2s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.btn-dark:hover { background: var(--charcoal); }
+
+/* FOOTER */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,162,39,0.12);
+  padding: 3rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.7rem;
+}
+.footer-tagline {
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  line-height: 1.65;
+  max-width: 280px;
+}
+.footer-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  margin-bottom: 1rem;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links a {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  background: var(--black);
+  border-top: 1px solid rgba(245,240,232,0.04);
+  padding: 1.2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-size: 0.75rem;
+  color: rgba(245,240,232,0.2);
+  letter-spacing: 0.05em;
+}
+.footer-lic {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: rgba(201,162,39,0.35);
+  text-transform: uppercase;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* HOURS TICKER */
+.hours-ticker {
+  background: var(--gold);
+  padding: 0.45rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-flex;
+  animation: ticker 28s linear infinite;
+}
+.ticker-item {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--black);
+  padding: 0 2.5rem;
+}
+.ticker-sep { color: rgba(10,10,10,0.35); padding: 0 0.2rem; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 1.5rem 5rem; }
+  .hero-stats { display: none; }
+  .services { padding: 5rem 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+  .process { padding: 5rem 1.5rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .process-steps::before { display: none; }
+  .coverage { padding: 5rem 1.5rem; }
+  .coverage-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .pricing { padding: 5rem 1.5rem; }
+  .pricing-cards { grid-template-columns: 1fr; }
+  .social { padding: 5rem 1.5rem; }
+  .social-inner { grid-template-columns: 1fr; }
+  .social-intro { position: static; }
+  .contact { padding: 5rem 1.5rem; }
+  .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  footer { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+  .footer-bottom { padding: 1rem 1.5rem; flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<canvas id="particle-canvas"></canvas>
+
+<!-- HOURS TICKER -->
+<div class="hours-ticker">
+  <div class="ticker-inner" id="ticker">
+    <span class="ticker-item">Mon–Tue: 7AM–9PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Wed: 9AM–9PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Thu–Fri: 7AM–9PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Sat: 9AM–5PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Sun: Closed <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Call: (904) 256-4846 <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Email: duvalvents20@gmail.com <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Jacksonville, FL 32204 <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Mon–Tue: 7AM–9PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Wed: 9AM–9PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Thu–Fri: 7AM–9PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Sat: 9AM–5PM <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Sun: Closed <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Call: (904) 256-4846 <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Email: duvalvents20@gmail.com <span class="ticker-sep">·</span></span>
+    <span class="ticker-item">Jacksonville, FL 32204 <span class="ticker-sep">·</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DUVAL <span>VENTS</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#social">Updates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:9042564846" class="nav-cta">Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">AIR</div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-diagonal"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Jacksonville's Duct &amp; Dryer Specialists</p>
+    <h1 class="hero-title">
+      <span class="gold">DUVAL</span><br>
+      <span class="outline">VENTS</span><br>
+      LLC
+    </h1>
+    <p class="hero-sub">Family-owned, professionally trained — we clean the air you breathe and protect your home from dryer fires. Residential &amp; commercial throughout Jacksonville.</p>
+    <div class="hero-actions">
+      <a href="tel:9042564846" class="btn-primary">Call (904) 256-4846</a>
+      <a href="#services" class="btn-ghost">View Services</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">$45</div>
+      <div class="stat-label">Per Vent Cleaned</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$65</div>
+      <div class="stat-label">Dryer Starting</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7AM</div>
+      <div class="stat-label">Early Availability</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-header reveal">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-title">THE <span class="dim">COMPLETE</span><br>CLEAN</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-delay-1">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="14" width="36" height="24" rx="1" stroke="#c9a227" stroke-width="1.5"/>
+        <line x1="6" y1="22" x2="42" y2="22" stroke="#c9a227" stroke-width="1"/>
+        <line x1="6" y1="30" x2="42" y2="30" stroke="#c9a227" stroke-width="1"/>
+        <line x1="16" y1="14" x2="16" y2="38" stroke="#c9a227" stroke-width="1"/>
+        <line x1="26" y1="14" x2="26" y2="38" stroke="#c9a227" stroke-width="1"/>
+        <line x1="36" y1="14" x2="36" y2="38" stroke="#c9a227" stroke-width="1"/>
+        <path d="M18 8 L30 8 L30 14 L18 14 Z" stroke="#c9a227" stroke-width="1.5" fill="none"/>
+      </svg>
+      <h3 class="service-name">Air Duct Cleaning</h3>
+      <p class="service-desc">Deep removal of dust, debris, allergens, and contaminants from your home or building's entire duct system. Breathe cleaner air and improve HVAC efficiency.</p>
+      <div class="service-price">$45 per vent</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="10" width="22" height="30" rx="2" stroke="#c9a227" stroke-width="1.5"/>
+        <circle cx="19" cy="25" r="7" stroke="#c9a227" stroke-width="1.5"/>
+        <circle cx="19" cy="25" r="3" stroke="#c9a227" stroke-width="1"/>
+        <line x1="30" y1="22" x2="42" y2="22" stroke="#c9a227" stroke-width="1.5"/>
+        <path d="M38 18 L42 22 L38 26" stroke="#c9a227" stroke-width="1.5" fill="none"/>
+        <line x1="14" y1="14" x2="24" y2="14" stroke="#c9a227" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <h3 class="service-name">Dryer Vent Cleaning</h3>
+      <p class="service-desc">Clogged dryer vents are a leading cause of house fires. We fully clear lint buildup and remove obstructing screens to restore safe, efficient airflow.</p>
+      <div class="service-price">$65 – $90</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 6 L28 18 L40 18 L31 26 L34 38 L24 31 L14 38 L17 26 L8 18 L20 18 Z" stroke="#c9a227" stroke-width="1.5" fill="none"/>
+        <circle cx="24" cy="24" r="5" stroke="#c9a227" stroke-width="1" opacity="0.5"/>
+      </svg>
+      <h3 class="service-name">Air Duct Sanitization</h3>
+      <p class="service-desc">Go beyond cleaning with antimicrobial sanitization that eliminates mold, bacteria, and odors inside your ductwork — leaving your system fresh and hygienic.</p>
+      <div class="service-price">Custom quote</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="why-visual">
+    <div class="why-big-number">10+</div>
+    <div class="why-badge">
+      <div class="why-badge-inner">
+        <div class="why-badge-main">FAMILY<br>OWNED</div>
+        <div class="why-badge-sub">Duval County's Own</div>
+      </div>
+    </div>
+  </div>
+  <div class="why-content">
+    <div class="section-tag reveal">Why Duval Vents</div>
+    <h2 class="section-title reveal">BUILT ON<br><span class="dim">TRUST,</span><br>NOT HYPE</h2>
+    <ul class="why-list">
+      <li class="why-item reveal reveal-delay-1">
+        <div class="why-check"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2" stroke="#c9a227" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="why-item-text">
+          <strong>Professionally Trained Technicians</strong>
+          <span>Every job is done by experienced techs who know ductwork — not shortcuts.</span>
+        </div>
+      </li>
+      <li class="why-item reveal reveal-delay-2">
+        <div class="why-check"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2" stroke="#c9a227" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="why-item-text">
+          <strong>Honest, Transparent Pricing</strong>
+          <span>Flat-rate pricing published upfront. No surprises, no upselling.</span>
+        </div>
+      </li>
+      <li class="why-item reveal reveal-delay-3">
+        <div class="why-check"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2" stroke="#c9a227" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="why-item-text">
+          <strong>Residential &amp; Commercial</strong>
+          <span>From single-family homes to multi-unit buildings, apartment complexes, and offices.</span>
+        </div>
+      </li>
+      <li class="why-item reveal reveal-delay-4">
+        <div class="why-check"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2" stroke="#c9a227" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="why-item-text">
+          <strong>Wide Extended Hours</strong>
+          <span>Open until 9PM weekdays so you don't have to take time off work.</span>
+        </div>
+      </li>
+      <li class="why-item reveal">
+        <div class="why-check"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,2" stroke="#c9a227" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="why-item-text">
+          <strong>Fire Safety First</strong>
+          <span>We educate every client on how blocked vents create fire risks — not just clean and go.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-header reveal">
+    <div class="section-tag">How It Works</div>
+    <h2 class="section-title">4 STEPS TO<br><span class="dim">CLEANER AIR</span></h2>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal reveal-delay-1">
+      <span class="step-num">01</span>
+      <div class="step-dot"></div>
+      <div class="step-title">Call or Message</div>
+      <p class="step-desc">Reach us by phone at (904) 256-4846 or email duvalvents20@gmail.com. We'll discuss your needs and give a straight quote.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <span class="step-num">02</span>
+      <div class="step-dot"></div>
+      <div class="step-title">Schedule</div>
+      <p class="step-desc">Choose a time that works — we're available 7 days a week with extended hours Mon–Fri until 9PM.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <span class="step-num">03</span>
+      <div class="step-dot"></div>
+      <div class="step-title">We Show Up</div>
+      <p class="step-desc">Our trained tech arrives on time, inspects your ducts or dryer vent, and walks you through what they find.</p>
+    </div>
+    <div class="step reveal reveal-delay-4">
+      <span class="step-num">04</span>
+      <div class="step-dot"></div>
+      <div class="step-title">Deep Clean Done</div>
+      <p class="step-desc">We clean thoroughly and leave your space cleaner than we found it. Accepts all major credit cards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COVERAGE -->
+<section class="coverage" id="about">
+  <div class="coverage-inner">
+    <div class="coverage-map reveal">
+      <!-- Simplified Florida/Jacksonville map SVG -->
+      <svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 10 L80 8 L100 12 L130 10 L150 18 L160 35 L158 60 L155 90 L160 120 L165 150 L160 175 L145 195 L130 210 L115 215 L100 212 L90 205 L85 190 L80 175 L70 160 L60 148 L50 135 L40 120 L35 100 L38 80 L42 60 L45 40 L50 22 Z" stroke="#c9a227" stroke-width="0.8" fill="rgba(201,162,39,0.04)"/>
+        <path d="M85 190 L75 198 L60 205 L50 208 L42 200 L38 188 L44 178 L56 172 L68 175 L78 182 Z" stroke="#c9a227" stroke-width="0.6" fill="rgba(201,162,39,0.02)"/>
+        <line x1="40" y1="65" x2="160" y2="65" stroke="#c9a227" stroke-width="0.4" opacity="0.3" stroke-dasharray="4 4"/>
+        <text x="75" y="50" font-family="sans-serif" font-size="6" fill="#c9a227" opacity="0.6">JACKSONVILLE</text>
+        <text x="65" y="58" font-family="sans-serif" font-size="4" fill="#c9a227" opacity="0.4">DUVAL COUNTY</text>
+        <circle cx="95" cy="62" r="3" fill="#c9a227"/>
+        <circle cx="95" cy="62" r="8" fill="none" stroke="#c9a227" stroke-width="0.8" opacity="0.5"/>
+        <circle cx="95" cy="62" r="14" fill="none" stroke="#c9a227" stroke-width="0.4" opacity="0.3"/>
+        <text x="62" y="100" font-family="sans-serif" font-size="4.5" fill="#c9a227" opacity="0.45">Baker Co.</text>
+        <text x="118" y="88" font-family="sans-serif" font-size="4.5" fill="#c9a227" opacity="0.45">Nassau Co.</text>
+        <text x="55" y="130" font-family="sans-serif" font-size="4.5" fill="#c9a227" opacity="0.45">Clay Co.</text>
+        <text x="115" y="120" font-family="sans-serif" font-size="4.5" fill="#c9a227" opacity="0.45">St. Johns Co.</text>
+      </svg>
+      <div class="map-pulse" style="top: 43%; left: 50%;"></div>
+    </div>
+    <div class="coverage-text">
+      <div class="section-tag reveal">Service Area</div>
+      <h2 class="section-title reveal">WE SERVE<br><span class="dim">ALL OF</span><br>JACKSONVILLE</h2>
+      <p class="coverage-desc reveal">Based in Jacksonville's Northside at 104 King St, Ste 14 — we travel throughout Duval County and surrounding areas including Baker County (Macclenny) and beyond.</p>
+      <div class="coverage-areas reveal">
+        <span class="area-tag">Jacksonville</span>
+        <span class="area-tag">Northside</span>
+        <span class="area-tag">Southside</span>
+        <span class="area-tag">Arlington</span>
+        <span class="area-tag">Fleming Island</span>
+        <span class="area-tag">Orange Park</span>
+        <span class="area-tag">Macclenny</span>
+        <span class="area-tag">Baker County</span>
+        <span class="area-tag">Nassau County</span>
+        <span class="area-tag">St. Johns County</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="section-header reveal">
+    <div class="section-tag">Transparent Pricing</div>
+    <h2 class="section-title">NO HIDDEN<br><span class="dim">FEES. EVER.</span></h2>
+  </div>
+  <div class="pricing-cards">
+    <div class="pricing-card reveal reveal-delay-1">
+      <div class="pricing-type">Dryer Service</div>
+      <div class="pricing-service">Dryer Vent<br>Cleaning</div>
+      <div class="pricing-amount">
+        <span class="pricing-dollar">$</span>
+        <span class="pricing-num">65</span>
+        <span class="pricing-note">starting</span>
+      </div>
+      <ul class="pricing-includes">
+        <li>Full vent line cleared</li>
+        <li>Lint &amp; debris extraction</li>
+        <li>Screen &amp; obstruction check</li>
+        <li>Fire safety inspection</li>
+        <li>Roof exit verification</li>
+      </ul>
+      <a href="tel:9042564846" class="pricing-book">Book Now</a>
+    </div>
+    <div class="pricing-card featured reveal reveal-delay-2">
+      <div class="pricing-type">Air Duct Service</div>
+      <div class="pricing-service">Air Duct<br>Cleaning</div>
+      <div class="pricing-amount">
+        <span class="pricing-dollar">$</span>
+        <span class="pricing-num">45</span>
+        <span class="pricing-note">per vent</span>
+      </div>
+      <ul class="pricing-includes">
+        <li>Every supply &amp; return vent</li>
+        <li>Full debris extraction</li>
+        <li>HVAC efficiency boost</li>
+        <li>Allergen &amp; dust removal</li>
+        <li>Residential &amp; commercial</li>
+      </ul>
+      <a href="tel:9042564846" class="pricing-book">Book Now</a>
+    </div>
+    <div class="pricing-card reveal reveal-delay-3">
+      <div class="pricing-type">Premium Service</div>
+      <div class="pricing-service">Air Duct<br>Sanitization</div>
+      <div class="pricing-amount">
+        <span class="pricing-dollar"></span>
+        <span class="pricing-num" style="font-size: 2.2rem; display:flex; align-items:center; color: var(--white-dim);">Quote</span>
+        <span class="pricing-note">custom</span>
+      </div>
+      <ul class="pricing-includes">
+        <li>Antimicrobial treatment</li>
+        <li>Mold &amp; bacteria elimination</li>
+        <li>Odor neutralization</li>
+        <li>Post-clean sanitization</li>
+        <li>Full system coverage</li>
+      </ul>
+      <a href="mailto:duvalvents20@gmail.com" class="pricing-book">Get Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- FACEBOOK FEED -->
+<section class="social" id="social">
+  <div class="social-inner">
+    <div class="social-intro">
+      <div class="social-fb-badge">
+        <span class="fb-dot"></span>
+        Live From Facebook
+      </div>
+      <div class="section-tag reveal">Stay Connected</div>
+      <h2 class="section-title reveal">FOLLOW<br><span class="dim">THE</span><br>WORK</h2>
+      <p class="social-desc reveal">See real jobs, before-and-afters, and updates straight from the field. Duval Vents posts regularly from residential and commercial sites.</p>
+      <a href="https://www.facebook.com/duvalvents/" target="_blank" rel="noopener" class="social-follow reveal">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        facebook.com/duvalvents
+      </a>
+    </div>
+
+    <div class="fb-feed" id="fb-feed">
+      <div class="fb-load-state" id="fb-loading">Loading posts from Facebook...</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <h2 class="contact-title">READY FOR<br>CLEAN AIR?</h2>
+      <p class="contact-sub">Don't wait until your dryer breaks or your air quality suffers. Call or email us today — we'll get you scheduled fast.</p>
+      <div class="contact-actions">
+        <a href="tel:9042564846" class="btn-dark">Call (904) 256-4846</a>
+        <a href="mailto:duvalvents20@gmail.com" class="btn-dark">Send Email</a>
+      </div>
+    </div>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Primary Phone</div>
+          <a href="tel:9042564846" class="contact-item-value">(904) 256-4846</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Secondary Phone</div>
+          <a href="tel:9046659526" class="contact-item-value">(904) 665-9526</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Email</div>
+          <a href="mailto:duvalvents20@gmail.com" class="contact-item-value">duvalvents20@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <span class="contact-item-value">104 King St, Ste 14<br>Jacksonville, FL 32204</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <span class="footer-brand">DUVAL VENTS LLC</span>
+    <p class="footer-tagline">Family-owned air duct &amp; dryer vent cleaning specialists serving Jacksonville and surrounding areas. Clean air. Fair price. Real people.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Services</div>
+    <ul class="footer-links">
+      <li><a href="#services">Air Duct Cleaning</a></li>
+      <li><a href="#services">Dryer Vent Cleaning</a></li>
+      <li><a href="#services">Air Duct Sanitization</a></li>
+      <li><a href="#about">Service Areas</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Contact</div>
+    <ul class="footer-links">
+      <li><a href="tel:9042564846">(904) 256-4846</a></li>
+      <li><a href="tel:9046659526">(904) 665-9526</a></li>
+      <li><a href="mailto:duvalvents20@gmail.com">duvalvents20@gmail.com</a></li>
+      <li><a href="https://www.facebook.com/duvalvents/" target="_blank">Facebook Page</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span class="footer-copy">&copy; 2025 Duval Vents LLC. All rights reserved.</span>
+  <span class="footer-lic">Jacksonville, FL · Northside · Licensed & Insured</span>
+</div>
+
+<script>
+// CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+
+// PARTICLES
+const canvas = document.getElementById('particle-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = Math.random() * -0.4 - 0.1;
+    this.opacity = Math.random() * 0.6 + 0.1;
+    this.life = 0;
+    this.maxLife = Math.random() * 300 + 200;
+  }
+  update() {
+    this.x += this.speedX; this.y += this.speedY; this.life++;
+    if (this.life > this.maxLife || this.y < -10) this.reset();
+  }
+  draw() {
+    const prog = this.life / this.maxLife;
+    const fade = prog < 0.1 ? prog * 10 : prog > 0.8 ? (1 - prog) * 5 : 1;
+    ctx.globalAlpha = this.opacity * fade;
+    ctx.fillStyle = '#c9a227';
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) {
+  const p = new Particle();
+  p.life = Math.floor(Math.random() * p.maxLife);
+  particles.push(p);
+}
+
+function animParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// FACEBOOK FEED — Curated posts from public page data
+const posts = [
+  {
+    text: "New shirts are in!!! Thank you to ALL Graphics Designs 😎🤘 — repping Duval Vents in style.",
+    time: "5 days ago",
+    hasImage: true,
+    imageLabel: "Branded black tees — gold jaguar logo",
+    tag: null
+  },
+  {
+    text: "H&R Block building in Macclenny FL on a Saturday morning — commercial job done right. We travel.",
+    time: "April 2",
+    hasImage: true,
+    imageLabel: "Commercial duct work — H&R Block",
+    tag: null
+  },
+  {
+    text: "Getting clogs out of vent exits and taking screens off! Obstructed screens cause fires or dryer breakdowns. Call us — commercial & residential, we got you covered!",
+    time: "April 2",
+    hasImage: true,
+    imageLabel: "Vent screen obstruction — before & after",
+    tag: "fire-safety"
+  },
+  {
+    text: "Madison Manor Homes — dryer vent cleaning across 4 levels, 16 laundry rooms, 16 vents!! Go Duval Vents, another job well done.",
+    time: "April 2",
+    hasImage: false,
+    imageLabel: null,
+    tag: "residential"
+  }
+];
+
+function renderFeed() {
+  const feed = document.getElementById('fb-feed');
+  feed.innerHTML = '';
+  posts.forEach(post => {
+    const el = document.createElement('div');
+    el.className = 'fb-post';
+    el.innerHTML = `
+      <div class="fb-post-header">
+        <div class="fb-avatar">DV</div>
+        <div class="fb-post-meta">
+          <strong>Duval Vents LLC</strong>
+          <time>${post.time}</time>
+        </div>
+        ${post.tag === 'fire-safety' ? '<span style="margin-left:auto;font-family:\'Barlow Condensed\',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#c9a227;border:1px solid rgba(201,162,39,0.3);padding:0.2rem 0.5rem;">FIRE SAFETY</span>' : ''}
+        ${post.tag === 'residential' ? '<span style="margin-left:auto;font-family:\'Barlow Condensed\',sans-serif;font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--white-dim);border:1px solid rgba(245,240,232,0.15);padding:0.2rem 0.5rem;">RESIDENTIAL</span>' : ''}
+      </div>
+      <p class="fb-post-text">${post.text}</p>
+      ${post.hasImage ? `<div class="fb-post-image has-img"><span class="img-icon">📸</span><span>${post.imageLabel}</span></div>` : ''}
+    `;
+    feed.appendChild(el);
+  });
+
+  // Add follow CTA
+  const cta = document.createElement('div');
+  cta.style.cssText = 'background:var(--smoke);padding:1.5rem 1.8rem;text-align:center;border-top:1px solid rgba(201,162,39,0.12);';
+  cta.innerHTML = `<a href="https://www.facebook.com/duvalvents/" target="_blank" rel="noopener" style="font-family:\'Barlow Condensed\',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;">View All Posts on Facebook →</a>`;
+  feed.appendChild(cta);
+}
+
+renderFeed();
+
+// DIAGONAL NAV color shift
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(10,10,10,0.97)';
+  } else {
+    nav.style.background = 'linear-gradient(to bottom, rgba(10,10,10,0.95), transparent)';
+  }
+});
+</script>
+</body>
+</html>
